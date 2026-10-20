@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BandhuAI - DSA Studio</title>
+    <!-- D3.js Library -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-mark"><span></span></div>
+        <div class="brand-title">bandhu<em>.ai</em></div>
+      </div>
+      <span class="preview-pill"><span class="status-dot"></span>Live Execution</span>
+    </header>
+
+    <main class="split-workspace">
+      <!-- LEFT 50%: FEED -->
+      <section class="chat-feed-half" id="chat-feed">
+        <div style="color: var(--muted); text-align: center; margin: auto; font-size: 13px;">
+          Niche prompt type karo (e.g. <em>"insert 99 at position 4 in array with capacity 10 and elements 10, 20, 30, 40, 50"</em>)
+        </div>
+      </section>
+
+      <!-- RIGHT 50%: MEMORY VISUALIZER -->
+      <section class="visual-half">
+        <div class="pane-header">Memory Visualizer</div>
+        <div class="controls-bar" id="playback-controls">
+          <button id="play-pause-btn" onclick="togglePlayPause()">⏸</button>
+          <input type="range" id="step-scrubber" min="0" max="1000" value="0" 
+                 oninput="onScrubberDrag(this.value)" 
+                 onchange="onScrubberRelease(this.value)">
+          <span id="step-counter">Step 0/0</span>
+        </div>
+        <div id="visual-container">
+          <div style="color: var(--muted); font-size: 13px;">Waiting for user prompt...</div>
+        </div>
+      </section>
+    </main>
+
+    <div class="composer-wrap">
+      <div class="composer">
+        <input type="text" id="query" placeholder="Ask a concept or specify an array to visualize..." onkeypress="handleEnter(event)">
+        <button class="send-button" onclick="askTutor()">↑</button>
+      </div>
+    </div>
+
+    <!-- Main Entry Point Module -->
+    <script type="module" src="/static/js/main.js"></script>
+  </body>
+</html>
