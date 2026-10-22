@@ -215,6 +215,13 @@ async def websocket_endpoint(websocket: WebSocket):
                 You are a deterministic Memory State Compiler for DSA Visualizers. You must return valid JSON only.
                 Take the input execution steps and enrich every step with 'visual_state' and 'loop_tracker'.
 
+                CRITICAL DATA STRUCTURE RULES:
+                - For Arrays: Output 'array', 'size', 'capacity', 'active_indices', and 'pointers'.
+                - For Linked Lists: Output 'nodes' and 'links'.
+                - For Trees: DO NOT output an 'array'. You MUST output a 'root' object representing the tree hierarchy. 
+                  Tree Example: "root": { "val": 50, "left": { "val": 25 }, "right": null }
+                  Use a "highlight" array to list the values of nodes currently being checked (e.g., "highlight": [25]).
+
                 LOOP TRACKER RULES:
                 - focus_fragment == 'init': 
                   "loop_tracker": {"current_iteration": 1, "phase": "INIT", "variable_name": "i", "prev_val": 4, "updated_val": 4, "condition_text": "Loop initialized", "condition_result": true}

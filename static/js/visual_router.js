@@ -2,6 +2,7 @@ import { appState } from './state.js';
 import { renderLoopHud } from './hud_helpers.js';
 import { renderArrayVisuals } from './animations/array/array_visuals.js';
 import { renderLinkedListVisuals } from './animations/linked_list/linked_list_visuals.js';
+import { renderTreeVisuals } from './animations/tree/tree_visuals.js';
 
 export function renderVisuals(turnId, index) {
     let turnData = appState.turnsHistory[turnId];
@@ -64,5 +65,7 @@ export function renderVisuals(turnId, index) {
         renderArrayVisuals(state, visualContainer);
     } else if (state.nodes) {
         renderLinkedListVisuals(state, visualContainer);
+    } else if (state.root) { // ADD THIS BLOCK
+        renderTreeVisuals(state, visualContainer);
     }
 }
