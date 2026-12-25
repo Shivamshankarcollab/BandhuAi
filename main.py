@@ -33,8 +33,8 @@ async def serve_frontend():
 # ==========================================
 # 🔑 DUAL-ENGINE GROQ CLIENT SETUP
 # ==========================================
-logic_client = AsyncGroq(api_key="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")
-visual_client = AsyncGroq(api_key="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")
+logic_client = AsyncGroq(api_key="")
+visual_client = AsyncGroq(api_key="")
 
 # Groq ka official active model ID
 MODEL_NAME = "openai/gpt-oss-120b"
